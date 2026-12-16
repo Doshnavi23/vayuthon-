@@ -1,0 +1,27 @@
+{
+  "name": "@yuva-bharath/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite.cmd",
+    "build": "tsc.cmd -p tsconfig.json --noEmit && vite.cmd build",
+    "typecheck": "tsc.cmd -p tsconfig.json --noEmit",
+    "preview": "vite.cmd preview"
+  },
+  "dependencies": {
+    "@yuva-bharath/shared": "*",
+    "lucide-react": "^1.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.5.0",
+    "recharts": "^3.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

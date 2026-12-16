@@ -1,0 +1,21 @@
+{
+  "name": "yuva-bharath",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YUVA BHARATH — AI-powered student empowerment, career intelligence, talent discovery, and regional skill development ecosystem for India.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,blue \"npm.cmd run dev --workspace=@yuva-bharath/api\" \"npm.cmd run dev --workspace=@yuva-bharath/web\"",
+    "dev:api": "npm.cmd run dev --workspace=@yuva-bharath/api",
+    "dev:web": "npm.cmd run dev --workspace=@yuva-bharath/web",
+    "typecheck": "npm.cmd run typecheck --workspaces --if-present",
+    "build": "npm.cmd run build --workspace=@yuva-bharath/shared && npm.cmd run build --workspace=@yuva-bharath/api && npm.cmd run build --workspace=@yuva-bharath/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
