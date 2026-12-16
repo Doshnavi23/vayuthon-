@@ -24,8 +24,4 @@
   html.dark {
     color-scheme: dark;
   }
-
-  body {
-    @apply bg-slate-50 text-slate-900 dark:bg-[#071024] dark:text-slate-100;
-  }
 }

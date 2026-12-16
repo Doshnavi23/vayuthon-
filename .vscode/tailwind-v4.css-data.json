@@ -1,0 +1,37 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@theme",
+      "description": "Tailwind CSS v4 theme variable definitions."
+    },
+    {
+      "name": "@custom-variant",
+      "description": "Tailwind CSS v4 custom variant selector definition."
+    },
+    {
+      "name": "@apply",
+      "description": "Tailwind CSS utility class inlining directive."
+    },
+    {
+      "name": "@utility",
+      "description": "Tailwind CSS v4 custom utility definition."
+    },
+    {
+      "name": "@variant",
+      "description": "Tailwind CSS v4 variant application directive."
+    },
+    {
+      "name": "@source",
+      "description": "Tailwind CSS v4 content source path directive."
+    },
+    {
+      "name": "@plugin",
+      "description": "Tailwind CSS v4 plugin registration directive."
+    },
+    {
+      "name": "@reference",
+      "description": "Tailwind CSS v4 theme reference import directive."
+    }
+  ]
+}

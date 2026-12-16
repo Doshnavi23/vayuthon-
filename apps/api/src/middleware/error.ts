@@ -27,6 +27,11 @@ export function globalErrorHandler(
     return;
   }
 
+  if (err instanceof SyntaxError && "status" in err && (err as { status?: number }).status === 400) {
+    sendError(res, 400, "INVALID_JSON", "Malformed JSON request body.");
+    return;
+  }
+
   const message = err instanceof Error ? err.message : "Internal server error";
   console.error("[API Error]", err);
   sendError(res, 500, "INTERNAL_SERVER_ERROR", message);

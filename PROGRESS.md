@@ -18,8 +18,9 @@
 - [x] Initialize npm workspaces monorepo (`apps/web`, `apps/api`, `packages/shared`)
 - [x] Configure TypeScript & Tailwind CSS v4 design tokens (Light & Dark modes)
 - [x] Create environment variable templates (`.env.example`, `apps/api/.env.example`, `apps/web/.env.example`) and `.gitignore`
-- [x] Initialize local `.git` repository (documented Git CLI absence on Windows PATH)
+- [x] Initialize local `.git` repository (`64b620cc` via `isomorphic-git`; `git` CLI is not installed on Windows PATH)
 - [x] Build minimal working application shell (Express 5 API + React 19 Vite SPA)
-- [x] Start dev servers and verify browser rendering & live API connectivity
+- [x] Start dev servers (`http://localhost:5173` & `http://localhost:4000`) and verify live HTTP responses, Vite `/api` proxy, 7-role metadata, and fail-closed `401` RBAC guard
+- [~] Chrome DevTools browser verification blocked (`DevToolsActivePort` ENOENT — Chrome remote debugging not enabled on host; HTTP/proxy endpoints verified directly)
 - [x] Verify TypeScript typecheck & production build (`vite build` + `tsc`)
 - [ ] **Phase 2 (Next):** Supabase connection, migrations, Auth (Email + Google OAuth), and Admin/Role Onboarding
