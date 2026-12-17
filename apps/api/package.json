@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx.cmd watch src/server.ts",
-    "build": "tsc.cmd -p tsconfig.json",
-    "typecheck": "tsc.cmd -p tsconfig.json --noEmit",
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "start": "node dist/server.js"
   },
   "dependencies": {

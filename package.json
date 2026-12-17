@@ -8,11 +8,11 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "concurrently -n API,WEB -c cyan,blue \"npm.cmd run dev --workspace=@yuva-bharath/api\" \"npm.cmd run dev --workspace=@yuva-bharath/web\"",
-    "dev:api": "npm.cmd run dev --workspace=@yuva-bharath/api",
-    "dev:web": "npm.cmd run dev --workspace=@yuva-bharath/web",
-    "typecheck": "npm.cmd run typecheck --workspaces --if-present",
-    "build": "npm.cmd run build --workspace=@yuva-bharath/shared && npm.cmd run build --workspace=@yuva-bharath/api && npm.cmd run build --workspace=@yuva-bharath/web"
+    "dev": "concurrently -n API,WEB -c cyan,blue \"npm run dev --workspace=@yuva-bharath/api\" \"npm run dev --workspace=@yuva-bharath/web\"",
+    "dev:api": "npm run dev --workspace=@yuva-bharath/api",
+    "dev:web": "npm run dev --workspace=@yuva-bharath/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspace=@yuva-bharath/shared && npm run build --workspace=@yuva-bharath/api && npm run build --workspace=@yuva-bharath/web"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
