@@ -1,0 +1,36 @@
+# DEVELOPMENT_TASKS — YUVA BHARATH
+
+- [x] Notification generation and notification UI
+- [x] Mark as read and unread count
+- [x] Recruiter applicant management
+- [x] Candidate profiles and resume viewing
+- [x] Candidate skill matching
+- [x] Interview scheduling
+- [x] Offer management
+- [ ] College student directory
+- [ ] Placement eligibility engine
+- [ ] Department and batch analytics
+- [ ] College CSV and PDF exports
+- [ ] Organizer team registration
+- [ ] Team invitations
+- [ ] Project submissions
+- [ ] Judging and evaluation
+- [ ] Leaderboards
+- [ ] Certificate PDF generation
+- [ ] Mentor availability calendar
+- [ ] Session booking and cancellation
+- [ ] Mentor feedback and assignments
+- [ ] Interactive India map
+- [ ] Government regional analytics
+- [ ] Government skill gap analysis
+- [x] Admin user management
+- [x] Admin suspension and restoration
+- [ ] Fraud detection and moderation
+- [x] Live public opportunity discovery
+- [x] Student application tracking
+- [ ] Saved opportunities
+- [ ] Complete resume extraction and autofill
+- [ ] Profile photo and cropping
+- [ ] Functional settings
+- [ ] Document vault
+- [ ] Multi-question AI mock interviews

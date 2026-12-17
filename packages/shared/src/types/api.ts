@@ -35,8 +35,11 @@ export interface HealthPayload {
   service: string;
   status: "ok" | "degraded";
   version: string;
-  environment: string;
   uptimeSeconds: number;
+}
+
+export interface InternalDiagnosticsPayload extends HealthPayload {
+  environment: string;
   supabaseConfigured: boolean;
   geminiConfigured: boolean;
   phase: string;

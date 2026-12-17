@@ -10,18 +10,25 @@
     "start": "node dist/server.js"
   },
   "dependencies": {
+    "@google/genai": "^3.11.0",
     "@supabase/supabase-js": "^2.100.0",
     "@yuva-bharath/shared": "*",
     "cors": "^2.8.6",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
     "helmet": "^8.1.0",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.1",
+    "@types/multer": "^2.3.0",
     "@types/node": "^22.13.10",
+    "@types/pdf-parse": "^1.1.5",
     "tsx": "^4.19.3"
   }
 }

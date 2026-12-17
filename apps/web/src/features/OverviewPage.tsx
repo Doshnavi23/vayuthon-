@@ -12,6 +12,7 @@ import {
 import type { HealthPayload, InnovationStage } from "@yuva-bharath/shared";
 import { Badge, Button, Card, StateNotice } from "../components/ui/Primitives";
 import { apiClient, type ArchitectureMeta } from "../lib/api";
+import { isSupabaseBrowserConfigured } from "../lib/supabase";
 
 export function OverviewPage() {
   const [health, setHealth] = useState<HealthPayload | null>(null);
@@ -129,7 +130,7 @@ export function OverviewPage() {
             {health.service} ({health.status.toUpperCase()})
           </p>
           <p className="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
-            env={health.environment} · uptime={health.uptimeSeconds}s
+            version={health.version} · uptime={health.uptimeSeconds}s
           </p>
         </Card>
 
@@ -141,10 +142,10 @@ export function OverviewPage() {
             <Database className="h-4 w-4 text-teal-600 dark:text-teal-400" />
           </div>
           <p className="mt-2 text-base font-semibold text-slate-900 dark:text-white">
-            {health.supabaseConfigured ? "Credentials Configured" : "Awaiting Phase 2 Wiring"}
+            {isSupabaseBrowserConfigured() ? "Client Keys Present" : "Awaiting Live Project Keys"}
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            SQL migration blueprint prepared in supabase/migrations/
+            Ordered SQL migrations (0001–0004) & RLS ready in supabase/migrations/
           </p>
         </Card>
 

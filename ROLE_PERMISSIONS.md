@@ -64,9 +64,15 @@ Every protected API request passes through four sequential middleware layers in 
 
 ## 4. Government Zero-PII Guarantee
 
-- Government endpoints **never** query `students`, `resumes`, `applications`, `documents`, or `verification_sessions` directly.
-- All government queries run exclusively against SQL views/RPCs (`analytics_regional_skill_gaps`, `analytics_regional_outcomes`) that:
-  - Strip all personal identifiers
-  - Enforce `student_count >= 10` (k-anonymity threshold)
-  - Scope rows by `state_code` (and `district_code` if official is district-scoped)
-  - Log every regional intelligence query in `audit_logs`
+- Government endpoints **never** query `profiles` (other than own profile), `student_profiles`, `resumes`, `applications`, `documents`, `verification_sessions`, or `employment_outcomes` directly.
+- All government queries run exclusively through reviewed `SECURITY DEFINER` PostgreSQL RPCs (`get_government_regional_skill_gaps`, `get_government_regional_outcomes`) defined in `0004_government_privacy_analytics.sql` that:
+  - Strip all personal identifiers and exclude `NULL` skills
+  - Enforce `COUNT(DISTINCT student_id) >= 10` (k-anonymity threshold) AND complementary-set differencing suppression (`total_district_students - matched_students >= 10` or `0`)
+  - Distinguish `verified_students`, `demonstrated_gap_students`, and `unassessed_students`
+  - Lock rows strictly to the official's active `government_jurisdictions` scope (`central`, `state`, or `district`)
+
+## 5. Database-Level Anti-Escalation Enforcement (`0003_security_rls_and_grants.sql`)
+
+- `trg_profiles_anti_escalation` blocks non-admin users from altering `role`, `verification_status`, `is_active`, or `suspended_reason`.
+- `trg_student_skills_no_self_verify` blocks students from setting `is_verified = true`, `verified_badge_id`, or `source = 'verified_assessment'`.
+- `assessment_questions` is completely revoked from `anon` and `authenticated`; active test questions load solely through `get_assessment_questions_for_session(session_id)`.

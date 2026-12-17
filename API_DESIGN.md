@@ -50,13 +50,14 @@ Every endpoint returns a deterministic JSON envelope:
 
 ## 3. Endpoint Inventory (Phases 1–8)
 
-### 3.1 System & Public Metadata (Implemented in Phase 1)
+### 3.1 System & Restricted Metadata Endpoints
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `GET` | `/api/v1/health` | Public | Live server uptime, environment mode, service status |
-| `GET` | `/api/v1/meta/architecture` | Public | Returns verified stack, 7 portal specs, and 15-stage Core Loop metadata |
-| `GET` | `/api/v1/meta/roles` | Public | Returns canonical RBAC role & permission capability matrix |
-| `GET` | `/api/v1/public/verify/:hash` | Public | (Phase 3) Verifies a `skill_badge` or `event_certificate` QR hash without leaking PII |
+| `GET` | `/api/v1/health` | Public | Basic operational health (`service`, `status`, `version`, `uptimeSeconds` — zero config flags) |
+| `GET` | `/api/v1/meta/architecture` | Admin / Dev Header | Restricted architecture & 15-stage Core Loop metadata (`401` if unauthenticated in prod) |
+| `GET` | `/api/v1/meta/roles` | Admin / Dev Header | Restricted canonical RBAC role & permission capability matrix |
+| `GET` | `/api/v1/internal/diagnostics` | `admin` | Authenticated admin diagnostics (`environment`, `supabaseConfigured`, `geminiConfigured`) |
+| `GET` | `/api/v1/public/verify/:hash` | Public | (Phase 4) Verifies a `skill_badge` or `competition_certificate` QR hash without leaking PII |
 
 ### 3.2 Auth & Profile (Phase 2)
 | Method | Endpoint | Role | Description |

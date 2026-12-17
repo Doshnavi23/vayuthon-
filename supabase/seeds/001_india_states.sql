@@ -1,0 +1,42 @@
+-- YUVA BHARATH — Seed 001: Indian States & Union Territories (36)
+BEGIN;
+INSERT INTO public.india_states (code, name, type, source)
+VALUES
+  ('AP', 'Andhra Pradesh', 'state', 'LGD'),
+  ('TS', 'Telangana', 'state', 'LGD'),
+  ('KA', 'Karnataka', 'state', 'LGD'),
+  ('TN', 'Tamil Nadu', 'state', 'LGD'),
+  ('MH', 'Maharashtra', 'state', 'LGD'),
+  ('DL', 'Delhi', 'union_territory', 'LGD'),
+  ('AR', 'Arunachal Pradesh', 'state', 'LGD'),
+  ('AS', 'Assam', 'state', 'LGD'),
+  ('BR', 'Bihar', 'state', 'LGD'),
+  ('CG', 'Chhattisgarh', 'state', 'LGD'),
+  ('GA', 'Goa', 'state', 'LGD'),
+  ('GJ', 'Gujarat', 'state', 'LGD'),
+  ('HR', 'Haryana', 'state', 'LGD'),
+  ('HP', 'Himachal Pradesh', 'state', 'LGD'),
+  ('JH', 'Jharkhand', 'state', 'LGD'),
+  ('KL', 'Kerala', 'state', 'LGD'),
+  ('MP', 'Madhya Pradesh', 'state', 'LGD'),
+  ('MN', 'Manipur', 'state', 'LGD'),
+  ('ML', 'Meghalaya', 'state', 'LGD'),
+  ('MZ', 'Mizoram', 'state', 'LGD'),
+  ('NL', 'Nagaland', 'state', 'LGD'),
+  ('OD', 'Odisha', 'state', 'LGD'),
+  ('PB', 'Punjab', 'state', 'LGD'),
+  ('RJ', 'Rajasthan', 'state', 'LGD'),
+  ('SK', 'Sikkim', 'state', 'LGD'),
+  ('TR', 'Tripura', 'state', 'LGD'),
+  ('UP', 'Uttar Pradesh', 'state', 'LGD'),
+  ('UK', 'Uttarakhand', 'state', 'LGD'),
+  ('WB', 'West Bengal', 'state', 'LGD'),
+  ('AN', 'Andaman and Nicobar Islands', 'union_territory', 'LGD'),
+  ('CH', 'Chandigarh', 'union_territory', 'LGD'),
+  ('DN', 'Dadra and Nagar Haveli and Daman and Diu', 'union_territory', 'LGD'),
+  ('JK', 'Jammu and Kashmir', 'union_territory', 'LGD'),
+  ('LA', 'Ladakh', 'union_territory', 'LGD'),
+  ('LD', 'Lakshadweep', 'union_territory', 'LGD'),
+  ('PY', 'Puducherry', 'union_territory', 'LGD')
+ON CONFLICT (code) DO NOTHING;
+COMMIT;

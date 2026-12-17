@@ -141,5 +141,14 @@ vayuthon/
 │       └── tsconfig.json
 └── supabase/
     └── migrations/
-        └── 0001_initial_schema.sql
+        ├── 0001_initial_schema.sql
+        ├── 0002_domain_schema_expansion.sql
+        ├── 0003_security_rls_and_grants.sql
+        └── 0004_government_privacy_analytics.sql
 ```
+
+## 6. Phase 2A Security Hardening Additions
+
+- **API Rate Limiting:** `express-rate-limit` enforces `120 req/min` across `/api/v1` and `40 req/min` on metadata endpoints.
+- **Public Health Sanitization:** `/api/v1/health` exposes only operational uptime/status (`{ service, status, version, uptimeSeconds }`); environment/key flags live strictly behind admin-authenticated `/api/v1/internal/diagnostics`.
+- **Supabase Client Separation:** `apps/web/src/lib/supabase.ts` uses only the publishable key; `apps/api/src/lib/supabase.ts` separates user-scoped JWT clients (`createSupabaseUserClient`) from server-only `service_role` operations (`getSupabaseServiceClient`).

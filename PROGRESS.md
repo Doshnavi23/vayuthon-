@@ -1,26 +1,27 @@
 # PROGRESS — YUVA BHARATH Development Tracker
 
-**Current Phase:** Phase 1 — Architecture, Environment Verification & Scalable Foundation Shell  
-**Overall Status:** Phase 1 Complete (Awaiting Phase 2 Authorization)
+**Current Phase:** Phase 2A — Supabase Database and Security Foundation  
+**Overall Status:** Phase 2A Code & Local PostgreSQL Security Suite Complete (Live Supabase Connection Pending User Credentials)
 
 ---
 
-## Phase 1 Checklist
+## Phase 1 Checklist (Completed & Audited)
 
 - [x] Inspect Windows 11 development environment, Node.js (`v24.18.0`), `npm.cmd` (`11.16.0`), PowerShell 5.1, Git availability, and Windows Application Control status
-- [x] Run sandboxed package compatibility tests under WDAC (`vite@8.4.4`, `@tailwindcss/vite@4.3.5`, `react@19.3.1`, `recharts@3.11.3`, `lucide-react@1.93.0`, `express@5.3.0`, `tsx@4.23.16`, `typescript@7.0.2`)
-- [x] Finalize framework change (React + Vite + Express monorepo replacing blocked Next.js SWC)
-- [x] Design complete 15-stage closed-loop system architecture
-- [x] Design 7-role RBAC permission matrix & Government zero-PII privacy firewall
-- [x] Design PostgreSQL relational schema + baseline SQL migration (`supabase/migrations/0001_initial_schema.sql`)
-- [x] Design RESTful & AI Gateway API contract
-- [x] Create all 9 documentation files (`README.md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md`, `DATABASE_SCHEMA.md`, `API_DESIGN.md`, `ROLE_PERMISSIONS.md`, `DEVELOPMENT_ROADMAP.md`, `PROGRESS.md`, `DESIGN_SYSTEM.md`)
-- [x] Initialize npm workspaces monorepo (`apps/web`, `apps/api`, `packages/shared`)
-- [x] Configure TypeScript & Tailwind CSS v4 design tokens (Light & Dark modes)
-- [x] Create environment variable templates (`.env.example`, `apps/api/.env.example`, `apps/web/.env.example`) and `.gitignore`
-- [x] Initialize local `.git` repository (`64b620cc` via `isomorphic-git`; `git` CLI is not installed on Windows PATH)
-- [x] Build minimal working application shell (Express 5 API + React 19 Vite SPA)
-- [x] Start dev servers (`http://localhost:5173` & `http://localhost:4000`) and verify live HTTP responses, Vite `/api` proxy, 7-role metadata, and fail-closed `401` RBAC guard
-- [~] Chrome DevTools browser verification blocked (`DevToolsActivePort` ENOENT — Chrome remote debugging not enabled on host; HTTP/proxy endpoints verified directly)
-- [x] Verify TypeScript typecheck & production build (`vite build` + `tsc`)
-- [ ] **Phase 2 (Next):** Supabase connection, migrations, Auth (Email + Google OAuth), and Admin/Role Onboarding
+- [x] Run sandboxed package compatibility tests under WDAC
+- [x] Finalize React + Vite + Express monorepo stack & create 9 core documentation files
+- [x] Initialize npm workspaces monorepo (`apps/web`, `apps/api`, `packages/shared`) and local `.git` checkpoints
+- [x] Resolve CSS Problems panel warnings (`index.html`, `index.css`, `.vscode/`) and audit findings (favicon 404, malformed JSON 400)
+- [x] Verify isolated Playwright functional/visual audit across desktop/tablet/mobile and all 7 portal routes (`0` console errors)
+
+## Phase 2A Checklist (Database & Security Foundation)
+
+- [x] Author normalized 7-portal domain schema expansion ([0002_domain_schema_expansion.sql](./supabase/migrations/0002_domain_schema_expansion.sql)) — 91 total tables in `public`
+- [x] Author default-deny RLS policies, least-privilege grants, and anti-escalation triggers ([0003_security_rls_and_grants.sql](./supabase/migrations/0003_security_rls_and_grants.sql))
+- [x] Author hardened Government zero-PII k-anonymous (`n >= 10` + complementary differencing protection) RPCs ([0004_government_privacy_analytics.sql](./supabase/migrations/0004_government_privacy_analytics.sql))
+- [x] Harden Express API (`express-rate-limit`, restricted `/meta/*`, sanitized `/health`, `/internal/diagnostics`)
+- [x] Install `@supabase/supabase-js` in `apps/web` & `express-rate-limit` in `apps/api`, and wire modular Supabase client factories
+- [x] Execute local PostgreSQL (`PGlite`) migration, RLS (`91/91` tables), cross-org isolation, anti-escalation, and Government privacy tests
+- [x] Create [SUPABASE_SETUP.md](./SUPABASE_SETUP.md), [DATABASE_SECURITY.md](./DATABASE_SECURITY.md), [MIGRATION_GUIDE.md](./MIGRATION_GUIDE.md) and update architecture/schema/RBAC/API docs
+- [ ] **Manual User Action:** Create Supabase project, populate `apps/web/.env` & `apps/api/.env`, run migrations `0001`–`0004` in Supabase SQL Editor, and verify live connection
+- [ ] **Phase 2B & 2C (Next):** Email/Google OAuth screens, role onboarding, Admin verification, separate `/dev/foundation`, and public Opportunity Discovery homepage at `/`

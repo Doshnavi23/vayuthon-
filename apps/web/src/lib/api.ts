@@ -29,11 +29,14 @@ export interface RoleMetaItem {
   permissions: string[];
 }
 
-async function requestJson<T>(path: string): Promise<T> {
+async function requestJson<T>(path: string, includeDevMetaHeader = false): Promise<T> {
   const url = `${API_BASE.replace(/\/$/, "")}${path}`;
-  const response = await fetch(url, {
-    headers: { Accept: "application/json" }
-  });
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (includeDevMetaHeader && import.meta.env.DEV) {
+    headers["X-YB-Internal-Shell"] = "phase1-dev";
+  }
+
+  const response = await fetch(url, { headers });
 
   const body = (await response.json()) as ApiSuccessResponse<T> | ApiErrorResponse;
   if (!response.ok || !body.success) {
@@ -45,6 +48,6 @@ async function requestJson<T>(path: string): Promise<T> {
 
 export const apiClient = {
   getHealth: () => requestJson<HealthPayload>("/health"),
-  getArchitectureMeta: () => requestJson<ArchitectureMeta>("/meta/architecture"),
-  getRolesMeta: () => requestJson<{ roles: RoleMetaItem[] }>("/meta/roles")
+  getArchitectureMeta: () => requestJson<ArchitectureMeta>("/meta/architecture", true),
+  getRolesMeta: () => requestJson<{ roles: RoleMetaItem[] }>("/meta/roles", true)
 };
