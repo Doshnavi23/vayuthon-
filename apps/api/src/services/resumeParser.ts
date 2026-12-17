@@ -1,11 +1,4 @@
 import mammoth from "mammoth";
-import { createRequire } from "node:module";
-
-const require = createRequire(import.meta.url);
-const pdfParseMod = require("pdf-parse") as
-  | ((buffer: Buffer) => Promise<{ text: string }>)
-  | { PDFParse?: new (opts: { data: Buffer }) => { getText: () => Promise<{ text: string }> }; default?: (buffer: Buffer) => Promise<{ text: string }> };
-
 export interface ParsedResumeResult {
   fileName: string;
   fileType: "pdf" | "docx";
@@ -63,16 +56,14 @@ export async function parseResumeBuffer(
 
   let rawText = "";
   if (isPdf) {
-    if (typeof pdfParseMod === "function") {
-      const data = await pdfParseMod(buffer);
-      rawText = data.text ?? "";
-    } else if (pdfParseMod.PDFParse) {
-      const parser = new pdfParseMod.PDFParse({ data: buffer });
+    await import("@napi-rs/canvas");
+    const { PDFParse } = await import("pdf-parse");
+    const parser = new PDFParse({ data: buffer });
+    try {
       const data = await parser.getText();
       rawText = data.text ?? "";
-    } else if (typeof pdfParseMod.default === "function") {
-      const data = await pdfParseMod.default(buffer);
-      rawText = data.text ?? "";
+    } finally {
+      await parser.destroy();
     }
   } else {
     const data = await mammoth.extractRawText({ buffer });
